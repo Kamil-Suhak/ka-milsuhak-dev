@@ -1,0 +1,188 @@
+---
+import {render} from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import {SITE_PROFILE} from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {formatIsoDate, getSortedEssays, type EssayCollectionEntry} from '../../lib/essays';
+
+export async function getStaticPaths() {
+  const essays = await getSortedEssays();
+  return essays.map((essay, index) => ({
+    params: {slug: essay.id},
+    props: {
+      essay,
+      newerEssay: index > 0 ? essays[index - 1] : undefined,
+      olderEssay: index < essays.length - 1 ? essays[index + 1] : undefined,
+      otherEssays: essays.filter((item) => item.id !== essay.id),
+    },
+  }));
+}
+
+interface Props {
+  essay: EssayCollectionEntry;
+  newerEssay?: EssayCollectionEntry;
+  olderEssay?: EssayCollectionEntry;
+  otherEssays: EssayCollectionEntry[];
+}
+
+const {essay, newerEssay, olderEssay, otherEssays} = Astro.props;
+const sidebarEssays = otherEssays.slice(0, 5);
+const {Content} = await render(essay);
+const dateLabel = formatIsoDate(essay.data.date);
+---
+
+<BaseLayout
+  title={`${essay.data.title} — ${SITE_PROFILE.blogName}`}
+  description={essay.data.subtitle}
+  ogImage={`/og/${essay.id}.png`}
+  ogType="article"
+>
+  {/* Subtle 2px reading progress hairline */}
+  <div
+    aria-hidden="true"
+    class="fixed top-16 left-0 right-0 h-[2px] bg-transparent z-30 pointer-events-none"
+  >
+    <div
+      id="reading-progress"
+      class="h-full bg-slate-accent origin-left transition-transform duration-75"
+      style="transform: scaleX(0);"
+    />
+  </div>
+
+  <div class="view-enter relative mx-auto max-w-4xl px-6 sm:px-10 py-14 sm:py-20">
+    <article class="min-w-0">
+      <div class="flex items-center justify-between gap-4 mb-10">
+        <a
+          href="/blog"
+          data-esc-back
+          class="inline-flex items-center gap-2 text-sm text-ink-secondary hover:text-ink-primary transition-colors"
+        >
+          <Icon name="arrow-left" class="w-4 h-4" />
+          <span>{SITE_PROFILE.blogName}</span>
+        </a>
+
+        <button
+          type="button"
+          data-copy-target="url"
+          class="inline-flex items-center gap-1.5 text-xs text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+        >
+          <span data-copy-idle class="inline-flex items-center gap-1.5">
+            <Icon name="link-2" class="w-3.5 h-3.5 text-slate-muted" />
+            <span>Copy link</span>
+          </span>
+          <span data-copy-done class="hidden items-center gap-1.5">
+            <Icon name="check" class="w-3.5 h-3.5 text-slate-accent" />
+            <span>Link copied</span>
+          </span>
+        </button>
+      </div>
+
+      <header class="pb-10 border-b border-ebony-line/50">
+        <p class="text-xs text-ink-secondary tabular-nums">
+          <time datetime={dateLabel} class="font-mono text-slate-accent">
+            {dateLabel}
+          </time>
+          <span class="mx-2 text-slate-muted" aria-hidden="true">·</span>
+          <span>{essay.data.topic}</span>
+          <span class="mx-2 text-slate-muted" aria-hidden="true">·</span>
+          <span>{essay.data.readMinutes} min read</span>
+        </p>
+
+        <h1 class="mt-4 text-[clamp(1.85rem,3.4vw,2.45rem)] font-semibold tracking-[-0.025em] leading-[1.2] text-ink-primary">
+          {essay.data.title}
+        </h1>
+
+        <p class="mt-4 text-base leading-[1.7] text-ink-secondary">{essay.data.subtitle}</p>
+      </header>
+
+      <div class="prose-essay mt-10">
+        <Content />
+      </div>
+
+      {/* Previous / Next essay navigation */}
+      <nav
+        aria-label="Adjacent essays"
+        class="mt-16 pt-8 border-t border-ebony-line/50 grid grid-cols-1 sm:grid-cols-2 gap-6"
+      >
+        <div>
+          {olderEssay && (
+            <a href={`/blog/${olderEssay.id}`} class="group block">
+              <span class="inline-flex items-center gap-1.5 text-xs text-slate-accent">
+                <Icon name="arrow-left" class="w-3.5 h-3.5" />
+                <span>Previous</span>
+              </span>
+              <p class="mt-1.5 text-sm font-medium text-ink-primary group-hover:text-white transition-colors">
+                {olderEssay.data.title}
+              </p>
+            </a>
+          )}
+        </div>
+
+        <div class="sm:text-right">
+          {newerEssay && (
+            <a href={`/blog/${newerEssay.id}`} class="group block">
+              <span class="inline-flex items-center gap-1.5 text-xs text-slate-accent">
+                <span>Next</span>
+                <Icon name="arrow-right" class="w-3.5 h-3.5" />
+              </span>
+              <p class="mt-1.5 text-sm font-medium text-ink-primary group-hover:text-white transition-colors">
+                {newerEssay.data.title}
+              </p>
+            </a>
+          )}
+        </div>
+      </nav>
+    </article>
+
+    {sidebarEssays.length > 0 && (
+      <aside
+        aria-label="Other essays"
+        class="hidden min-[1420px]:block absolute top-14 sm:top-20 bottom-14 sm:bottom-20 left-full ml-6 w-56"
+      >
+        <div class="sticky top-24 border-l border-ebony-line/40 pl-5">
+          <div class="flex items-baseline justify-between gap-2 mb-4">
+            <p class="text-xs font-medium text-slate-accent">more essays</p>
+            {otherEssays.length > sidebarEssays.length && (
+              <a href="/blog" class="text-[11px] font-mono text-slate-muted hover:text-ink-primary transition-colors">
+                all ({otherEssays.length + 1}) →
+              </a>
+            )}
+          </div>
+          <ul class="space-y-4">
+            {sidebarEssays.map((item) => {
+              const itemDate = formatIsoDate(item.data.date);
+              return (
+                <li>
+                  <a href={`/blog/${item.id}`} class="group block">
+                    <p class="text-[13px] leading-[1.45] font-medium text-ink-secondary group-hover:text-ink-primary transition-colors">
+                      {item.data.title}
+                    </p>
+                    <p class="mt-1 font-mono text-[11px] tabular-nums text-slate-muted whitespace-nowrap">
+                      {itemDate} · {item.data.topic}
+                    </p>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </aside>
+    )}
+  </div>
+
+  <script>
+    const bar = document.getElementById('reading-progress');
+    if (bar) {
+      const updateProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollable <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / scrollable));
+        bar.style.transform = `scaleX(${ratio})`;
+      };
+
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, {passive: true});
+      window.addEventListener('resize', updateProgress);
+    }
+  </script>
+  <script src="../../scripts/esc-back.ts"></script>
+</BaseLayout>

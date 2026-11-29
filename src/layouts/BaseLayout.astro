@@ -1,0 +1,83 @@
+---
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/400-italic.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+
+import Navbar from '../components/Navbar.astro';
+import {SITE_PROFILE} from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  viewportLock?: boolean;
+}
+
+const {
+  title = `${SITE_PROFILE.wordmark} — ${SITE_PROFILE.domain}`,
+  description = 'Minimalist personal site, software portfolio, and exit code 0.5—a blog viewing the world through a systems engineer\'s lens.',
+  ogImage = '/og/default.png',
+  ogType = 'website',
+  viewportLock = false,
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL(`https://${SITE_PROFILE.domain}`);
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const absoluteOgImage = new URL(ogImage, siteOrigin).toString();
+---
+
+<!doctype html>
+<html lang="en" class="bg-canvas text-ink-primary">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <meta name="theme-color" content="#141418" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE_PROFILE.blogName}
+      href={SITE_PROFILE.rssHref}
+    />
+  </head>
+  <body
+    class={`bg-canvas text-ink-primary antialiased selection:bg-slate-accent/35 selection:text-ink-primary ${
+      viewportLock ? 'h-dvh overflow-hidden' : ''
+    }`}
+  >
+    <div
+      class={`bg-canvas text-ink-primary flex flex-col ${
+        viewportLock ? 'h-dvh overflow-hidden' : 'min-h-screen'
+      }`}
+    >
+      <Navbar />
+      <div class={viewportLock ? 'flex-1 min-h-0 flex flex-col' : 'flex-1'}>
+        <slot />
+      </div>
+    </div>
+    <script src="../scripts/clipboard.ts"></script>
+  </body>
+</html>

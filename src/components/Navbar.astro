@@ -1,0 +1,62 @@
+---
+import {SITE_PROFILE} from '../data/site';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const navItems = [
+  {
+    label: 'home',
+    href: '/',
+    active: pathname === '/',
+  },
+  {
+    label: 'projects',
+    href: '/projects',
+    active: pathname === '/projects' || pathname.startsWith('/projects/'),
+  },
+  {
+    label: SITE_PROFILE.blogName,
+    href: '/blog',
+    active: pathname === '/blog' || pathname.startsWith('/blog/'),
+  },
+  {
+    label: 'me',
+    href: '/me',
+    active: pathname === '/me',
+  },
+];
+---
+
+<header class="w-full border-b border-ebony-line/45 bg-canvas/95 backdrop-blur-sm sticky top-0 z-30 shrink-0">
+  <div class="mx-auto max-w-4xl px-6 sm:px-10 h-16 flex items-center justify-between gap-8">
+    {/* Zone 1: Single-line site domain */}
+    <a
+      href="/"
+      class="font-display text-[15px] font-semibold tracking-tight text-ink-primary hover:text-white transition-colors whitespace-nowrap shrink-0"
+    >
+      {SITE_PROFILE.domain}
+    </a>
+
+    {/* Zone 2: Concise single-line navigation links with dot separators */}
+    <nav aria-label="Primary" class="flex items-center gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar">
+      {navItems.map((item, index) => (
+        <>
+          {index > 0 && (
+            <span class="text-slate-muted select-none shrink-0 text-xs" aria-hidden="true">
+              •
+            </span>
+          )}
+          <a
+            href={item.href}
+            data-active={item.active ? 'true' : 'false'}
+            class={`quiet-link text-sm whitespace-nowrap shrink-0 py-1 ${
+              item.active ? 'text-ink-primary font-medium' : 'text-ink-secondary hover:text-ink-primary'
+            }`}
+          >
+            {item.label}
+          </a>
+        </>
+      ))}
+    </nav>
+  </div>
+</header>

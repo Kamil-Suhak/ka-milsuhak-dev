@@ -1,0 +1,22 @@
+<svg viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="clipcmp SHA-256 and clipboard diff schematic">
+  <rect width="420" height="200" fill="#18171c" />
+  <rect x="28" y="36" width="132" height="128" rx="4" stroke="#464349" stroke-opacity="0.75" />
+  <text x="42" y="56" fill="#8c8b94" font-size="9" font-family="JetBrains Mono, monospace">clip[0] · sha256</text>
+  <line x1="28" y1="66" x2="160" y2="66" stroke="#464349" stroke-opacity="0.5" />
+  <rect x="42" y="82" width="84" height="6" rx="1.5" fill="#5a5c6b" fill-opacity="0.65" />
+  <rect x="42" y="100" width="96" height="6" rx="1.5" fill="#707587" />
+  <rect x="42" y="118" width="72" height="6" rx="1.5" fill="#5a5c6b" fill-opacity="0.5" />
+  <rect x="42" y="136" width="88" height="6" rx="1.5" fill="#5a5c6b" fill-opacity="0.4" />
+
+  <line x1="160" y1="103" x2="260" y2="103" stroke="#707587" stroke-dasharray="3 3" />
+  <rect x="184" y="86" width="52" height="34" rx="4" fill="#1b1a20" stroke="#707587" />
+  <text x="196" y="107" fill="#d5d6db" font-size="10" font-family="JetBrains Mono, monospace">diff</text>
+
+  <rect x="260" y="36" width="132" height="128" rx="4" stroke="#464349" stroke-opacity="0.75" />
+  <text x="274" y="56" fill="#8c8b94" font-size="9" font-family="JetBrains Mono, monospace">clip[1] · sha256</text>
+  <line x1="260" y1="66" x2="392" y2="66" stroke="#464349" stroke-opacity="0.5" />
+  <rect x="274" y="82" width="84" height="6" rx="1.5" fill="#5a5c6b" fill-opacity="0.65" />
+  <rect x="274" y="100" width="102" height="6" rx="1.5" fill="#d5d6db" fill-opacity="0.85" />
+  <rect x="274" y="118" width="72" height="6" rx="1.5" fill="#5a5c6b" fill-opacity="0.5" />
+  <rect x="274" y="136" width="88" height="6" rx="1.5" fill="#5a5c6b" fill-opacity="0.4" />
+</svg>

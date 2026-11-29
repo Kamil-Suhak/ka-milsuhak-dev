@@ -1,0 +1,23 @@
+<svg viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="rig workspace configuration and symlink tree schematic">
+  <rect width="420" height="200" fill="#18171c" />
+  <rect x="28" y="76" width="116" height="48" rx="4" fill="#1b1a20" stroke="#707587" />
+  <text x="40" y="97" fill="#d5d6db" font-size="9" font-family="JetBrains Mono, monospace">rig.config.json</text>
+  <text x="40" y="112" fill="#8c8b94" font-size="8" font-family="JetBrains Mono, monospace">personal | wsl2</text>
+
+  <path d="M144 100 C180 100 184 42 226 42" stroke="#5a5c6b" stroke-width="1.2" />
+  <path d="M144 100 C180 100 184 80 226 80" stroke="#5a5c6b" stroke-width="1.2" />
+  <path d="M144 100 C180 100 184 118 226 118" stroke="#5a5c6b" stroke-width="1.2" />
+  <path d="M144 100 C180 100 184 156 226 156" stroke="#5a5c6b" stroke-width="1.2" />
+
+  <rect x="226" y="28" width="164" height="28" rx="3" fill="#1b1a20" stroke="#707587" />
+  <text x="240" y="45" fill="#d5d6db" font-size="9" font-family="JetBrains Mono, monospace">zsh + starship</text>
+
+  <rect x="226" y="66" width="164" height="28" rx="3" fill="#1b1a20" stroke="#464349" />
+  <text x="240" y="83" fill="#8c8b94" font-size="9" font-family="JetBrains Mono, monospace">git identity &amp; hooks</text>
+
+  <rect x="226" y="104" width="164" height="28" rx="3" fill="#1b1a20" stroke="#464349" />
+  <text x="240" y="121" fill="#8c8b94" font-size="9" font-family="JetBrains Mono, monospace">yay / pacman apps</text>
+
+  <rect x="226" y="142" width="164" height="28" rx="3" fill="#1b1a20" stroke="#464349" />
+  <text x="240" y="159" fill="#8c8b94" font-size="9" font-family="JetBrains Mono, monospace">configs/bin + skills</text>
+</svg>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ka.milsuhak.dev/sitemap-index.xml

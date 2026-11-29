@@ -1,0 +1,57 @@
+---
+import type {ProjectEntry} from '../data/projects';
+import Icon from './Icon.astro';
+import ProjectDiagram from './ProjectDiagram.astro';
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const {project} = Astro.props;
+---
+
+<article
+  data-project-card
+  data-category={project.category}
+  class="group flex flex-col border border-ebony-line/55 rounded-lg bg-surface/60 hover:border-slate-accent hover:bg-surface transition-colors duration-150 overflow-hidden"
+>
+  <a
+    href={`/projects/${project.slug}`}
+    class="flex flex-col flex-1 focus-visible:outline-offset-[-2px]"
+  >
+    <div class="aspect-[21/10] w-full border-b border-ebony-line/45 overflow-hidden bg-surface-deep">
+      <ProjectDiagram
+        slug={project.slug}
+        class="transition-transform duration-200 ease-out group-hover:scale-[1.015]"
+      />
+    </div>
+
+    <div class="p-6 flex flex-col flex-1 justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="text-lg font-semibold tracking-tight text-ink-primary group-hover:text-white transition-colors">
+            {project.name}
+          </h3>
+          <Icon
+            name="arrow-up-right"
+            class="w-4 h-4 text-slate-muted group-hover:text-ink-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0"
+          />
+        </div>
+
+        <p class="mt-1.5 text-xs text-ink-secondary tabular-nums">
+          <span class="font-mono">{project.year}</span>
+          <span class="mx-1.5 text-slate-muted" aria-hidden="true">·</span>
+          <span>{project.category}</span>
+          <span class="mx-1.5 text-slate-muted" aria-hidden="true">·</span>
+          <span>{project.status}</span>
+        </p>
+
+        <p class="mt-4 text-sm leading-[1.68] text-ink-secondary">{project.summary}</p>
+      </div>
+
+      <p class="mt-6 pt-4 border-t border-ebony-line/40 text-xs text-slate-accent">
+        {project.stack.join(' · ')}
+      </p>
+    </div>
+  </a>
+</article>

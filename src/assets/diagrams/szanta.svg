@@ -1,0 +1,20 @@
+<svg viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="szanta split comparison slider and portfolio grid schematic">
+  <rect width="420" height="200" fill="#18171c" />
+  <rect x="34" y="28" width="230" height="144" rx="4" stroke="#464349" />
+  <rect x="35" y="29" width="114" height="142" fill="#1f1e25" />
+  <rect x="149" y="29" width="114" height="142" fill="#26252d" />
+  <line x1="149" y1="28" x2="149" y2="172" stroke="#d5d6db" stroke-width="1.5" />
+  <circle cx="149" cy="100" r="10" fill="#18171c" stroke="#d5d6db" stroke-width="1.2" />
+  <text x="50" y="48" fill="#8c8b94" font-size="8.5" font-family="JetBrains Mono, monospace">before</text>
+  <text x="214" y="48" fill="#d5d6db" font-size="8.5" font-family="JetBrains Mono, monospace">after</text>
+
+  <rect x="280" y="28" width="106" height="66" rx="4" fill="#1b1a20" stroke="#707587" stroke-opacity="0.65" />
+  <text x="292" y="50" fill="#d5d6db" font-size="8.5" font-family="JetBrains Mono, monospace">avif / webp</text>
+  <rect x="292" y="64" width="64" height="5" rx="1.5" fill="#5a5c6b" />
+  <rect x="292" y="75" width="48" height="5" rx="1.5" fill="#5a5c6b" fill-opacity="0.6" />
+
+  <rect x="280" y="106" width="106" height="66" rx="4" fill="#1b1a20" stroke="#464349" />
+  <text x="292" y="128" fill="#8c8b94" font-size="8.5" font-family="JetBrains Mono, monospace">sveltekit</text>
+  <rect x="292" y="142" width="72" height="5" rx="1.5" fill="#707587" fill-opacity="0.65" />
+  <rect x="292" y="153" width="52" height="5" rx="1.5" fill="#5a5c6b" fill-opacity="0.5" />
+</svg>

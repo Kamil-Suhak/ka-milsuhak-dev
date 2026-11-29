@@ -1,0 +1,19 @@
+---
+import type {SvgComponent} from 'astro/types';
+
+interface Props {
+  slug: string;
+  class?: string;
+}
+
+const {slug, class: className = ''} = Astro.props;
+const svgClass = `w-full h-full ${className}`.trim();
+
+const modules = import.meta.glob<{default: SvgComponent}>('../assets/diagrams/*.svg', {
+  eager: true,
+});
+
+const Diagram = modules[`../assets/diagrams/${slug}.svg`]?.default;
+---
+
+{Diagram && <Diagram class={svgClass} />}

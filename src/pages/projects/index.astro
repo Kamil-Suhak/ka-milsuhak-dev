@@ -1,0 +1,296 @@
+---
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import {
+  PROJECTS,
+  USE_FEATURED_PROJECTS_LAYOUT,
+  type ProjectCategory,
+} from '../../data/projects';
+import {SITE_PROFILE} from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const CATEGORIES: Array<'All' | ProjectCategory> = [
+  'All',
+  'Systems & CLI',
+  'Apps',
+  'Web',
+  'ML & Data',
+];
+
+const featuredProjects = PROJECTS.filter((project) => project.featured);
+const archiveProjects = PROJECTS.filter((project) => !project.featured);
+const defaultFeatured = USE_FEATURED_PROJECTS_LAYOUT;
+---
+
+<BaseLayout
+  title={`projects — ${SITE_PROFILE.wordmark}`}
+  description="Public software repositories, systems utilities, apps, and web projects."
+>
+  <main
+    class="view-enter mx-auto max-w-4xl px-6 sm:px-10 py-16 sm:py-24"
+    data-projects-root
+    data-default-featured={defaultFeatured ? 'true' : 'false'}
+  >
+    <header class="max-w-2xl">
+      <h1 class="text-[clamp(1.75rem,3vw,2.35rem)] font-semibold tracking-[-0.025em] text-ink-primary">
+        projects
+      </h1>
+      <p class="mt-3 text-[15px] leading-[1.7] text-ink-secondary">
+        Public repositories from{' '}
+        <a
+          href="https://github.com/Kamil-Suhak"
+          target="_blank"
+          rel="noreferrer noopener"
+          class="quiet-link text-ink-primary"
+        >
+          github.com/kamil-suhak
+        </a>
+        —spanning systems utilities, local-first apps, production web software, and ML research.
+      </p>
+    </header>
+
+    {/* Functional category filter tabs + reversible featured/flat layout toggle */}
+    <div class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ebony-line/50 pb-4">
+      <div
+        role="tablist"
+        aria-label="Filter projects by category"
+        class="flex flex-wrap items-center gap-1.5"
+      >
+        {CATEGORIES.map((category) => {
+          const isActive = category === 'All';
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isActive ? 'true' : 'false'}
+              data-category-tab={category}
+              class={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                isActive
+                  ? 'bg-surface-hover text-ink-primary border border-slate-accent/70'
+                  : 'text-ink-secondary border border-transparent hover:text-ink-primary hover:bg-surface'
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        role="group"
+        aria-label="Projects layout mode"
+        class="inline-flex items-center gap-1 self-start sm:self-auto bg-surface border border-ebony-line/55 rounded-md p-0.5"
+      >
+        <button
+          type="button"
+          data-layout-btn="featured"
+          aria-pressed={defaultFeatured ? 'true' : 'false'}
+          class={`px-2.5 py-1 text-xs rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            defaultFeatured
+              ? 'bg-surface-active text-ink-primary font-medium'
+              : 'text-ink-secondary hover:text-ink-primary'
+          }`}
+        >
+          featured + list
+        </button>
+        <button
+          type="button"
+          data-layout-btn="grid"
+          aria-pressed={!defaultFeatured ? 'true' : 'false'}
+          class={`px-2.5 py-1 text-xs rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            !defaultFeatured
+              ? 'bg-surface-active text-ink-primary font-medium'
+              : 'text-ink-secondary hover:text-ink-primary'
+          }`}
+        >
+          all grid
+        </button>
+      </div>
+    </div>
+
+    {/* Empty state */}
+    <div id="projects-empty" class="hidden py-20 text-center border-b border-ebony-line/45">
+      <p class="text-sm text-ink-secondary">No projects in this category yet.</p>
+      <button
+        type="button"
+        id="projects-reset"
+        class="mt-4 px-4 py-2 text-xs font-medium text-ink-primary bg-surface border border-ebony-line rounded-md hover:border-slate-accent transition-colors cursor-pointer"
+      >
+        Show all projects
+      </button>
+    </div>
+
+    {/* Curated Split View (Featured Grid + Compact Archive List) */}
+    <div id="projects-split" class={defaultFeatured ? 'mt-10 space-y-16' : 'hidden mt-10 space-y-16'}>
+      <section aria-labelledby="featured-projects-heading">
+        <h2 id="featured-projects-heading" class="text-xs font-medium text-slate-accent mb-5">
+          selected builds
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {featuredProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="more-projects-heading">
+        <div class="flex items-baseline justify-between gap-4 pb-3 border-b border-ebony-line/50">
+          <h2 id="more-projects-heading" class="text-xs font-medium text-slate-accent">
+            more repositories
+          </h2>
+          <span class="font-mono text-xs tabular-nums text-slate-muted">
+            {archiveProjects.length} items
+          </span>
+        </div>
+
+        <div class="divide-y divide-ebony-line/40">
+          {archiveProjects.map((project) => (
+            <a
+              href={`/projects/${project.slug}`}
+              class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6 hover:bg-surface/50 -mx-3 px-3 rounded-md transition-colors duration-150"
+            >
+              <div class="min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                <span class="font-display text-[15px] font-medium text-ink-primary group-hover:text-white whitespace-nowrap shrink-0">
+                  {project.name}
+                </span>
+                <span class="text-sm text-ink-secondary truncate">{project.tagline}</span>
+              </div>
+
+              <div class="flex items-center gap-3 text-xs text-slate-accent shrink-0">
+                <span class="hidden md:inline text-ink-secondary">
+                  {project.stack.slice(0, 2).join(' · ')}
+                </span>
+                <span class="font-mono tabular-nums text-slate-muted">{project.year}</span>
+                <Icon
+                  name="arrow-up-right"
+                  class="w-3.5 h-3.5 text-slate-muted group-hover:text-ink-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150"
+                />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    {/* Flat 2-column grid (used for category filtering and "all grid" mode) */}
+    <div
+      id="projects-grid"
+      class={defaultFeatured ? 'hidden mt-10 grid-cols-1 md:grid-cols-2 gap-8' : 'mt-10 grid grid-cols-1 md:grid-cols-2 gap-8'}
+    >
+      {PROJECTS.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </main>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-projects-root]');
+    if (root) {
+      const categoryTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-category-tab]'));
+      const layoutButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-layout-btn]'));
+      const splitView = document.getElementById('projects-split');
+      const gridView = document.getElementById('projects-grid');
+      const emptyView = document.getElementById('projects-empty');
+      const resetButton = document.getElementById('projects-reset');
+      const gridCards = gridView
+        ? Array.from(gridView.querySelectorAll<HTMLElement>('[data-project-card]'))
+        : [];
+
+      let selectedCategory = 'All';
+      let useFeaturedLayout = root.dataset.defaultFeatured === 'true';
+      const defaultFeatured = useFeaturedLayout;
+
+      const params = new URLSearchParams(window.location.search);
+      const paramCategory = params.get('category');
+      if (paramCategory && categoryTabs.some((t) => t.dataset.categoryTab === paramCategory)) {
+        selectedCategory = paramCategory;
+      }
+      const paramView = params.get('view');
+      if (paramView === 'grid') useFeaturedLayout = false;
+      if (paramView === 'featured') useFeaturedLayout = true;
+
+      const syncUrl = () => {
+        const next = new URLSearchParams(window.location.search);
+        if (selectedCategory === 'All') next.delete('category');
+        else next.set('category', selectedCategory);
+
+        if (useFeaturedLayout === defaultFeatured) next.delete('view');
+        else next.set('view', useFeaturedLayout ? 'featured' : 'grid');
+
+        const qs = next.toString();
+        const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, '', target);
+      };
+
+      const ACTIVE_TAB = ['bg-surface-hover', 'text-ink-primary', 'border-slate-accent/70'];
+      const INACTIVE_TAB = [
+        'text-ink-secondary',
+        'border-transparent',
+        'hover:text-ink-primary',
+        'hover:bg-surface',
+      ];
+
+      const ACTIVE_LAYOUT = ['bg-surface-active', 'text-ink-primary', 'font-medium'];
+      const INACTIVE_LAYOUT = ['text-ink-secondary', 'hover:text-ink-primary'];
+
+      const render = () => {
+        categoryTabs.forEach((tab) => {
+          const isActive = tab.dataset.categoryTab === selectedCategory;
+          tab.setAttribute('aria-selected', String(isActive));
+          tab.classList.remove(...(isActive ? INACTIVE_TAB : ACTIVE_TAB));
+          tab.classList.add(...(isActive ? ACTIVE_TAB : INACTIVE_TAB));
+        });
+
+        layoutButtons.forEach((btn) => {
+          const isFeaturedBtn = btn.dataset.layoutBtn === 'featured';
+          const isActive = isFeaturedBtn ? useFeaturedLayout : !useFeaturedLayout;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.classList.remove(...(isActive ? INACTIVE_LAYOUT : ACTIVE_LAYOUT));
+          btn.classList.add(...(isActive ? ACTIVE_LAYOUT : INACTIVE_LAYOUT));
+        });
+
+        let visibleCount = 0;
+        gridCards.forEach((card) => {
+          const matches = selectedCategory === 'All' || card.dataset.category === selectedCategory;
+          card.classList.toggle('hidden', !matches);
+          if (matches) visibleCount += 1;
+        });
+
+        const showSplit = useFeaturedLayout && selectedCategory === 'All' && visibleCount > 0;
+        const showEmpty = visibleCount === 0;
+
+        splitView?.classList.toggle('hidden', !showSplit);
+        emptyView?.classList.toggle('hidden', !showEmpty);
+        if (gridView) {
+          const showGrid = !showSplit && !showEmpty;
+          gridView.classList.toggle('hidden', !showGrid);
+          gridView.classList.toggle('grid', showGrid);
+        }
+      };
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          selectedCategory = tab.dataset.categoryTab ?? 'All';
+          render();
+          syncUrl();
+        });
+      });
+
+      layoutButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          useFeaturedLayout = btn.dataset.layoutBtn === 'featured';
+          render();
+          syncUrl();
+        });
+      });
+
+      resetButton?.addEventListener('click', () => {
+        selectedCategory = 'All';
+        render();
+        syncUrl();
+      });
+
+      render();
+    }
+  </script>
+</BaseLayout>

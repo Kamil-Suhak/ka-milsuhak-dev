@@ -1,18 +1,5 @@
 export type ProjectCategory = 'Systems & CLI' | 'Apps' | 'Web' | 'ML & Data';
 
-export type ProjectDiagramKey =
-  | 'pty-ring'
-  | 'omnispex'
-  | 'work-hours-tracker'
-  | 'rig'
-  | 'speedqueen-next'
-  | 'alphanumeric-ocr'
-  | 'szanta'
-  | 'jobhunt-tracker'
-  | 'clipcmp'
-  | 'stock-volume-dynamics'
-  | 'workout-timer';
-
 // Flip to false to revert immediately to a flat 2-column grid for all projects.
 export const USE_FEATURED_PROJECTS_LAYOUT = true;
 
@@ -29,7 +16,6 @@ export interface ProjectEntry {
   problem: string;
   architecture: string;
   highlights: string[];
-  diagram: ProjectDiagramKey;
   repoUrl: string;
   liveUrl?: string;
 }
@@ -55,7 +41,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Query recent blocks directly with `pty-ring out`, `pty-ring out 3`, or raw JSON via `pty-ring dump`.',
       'Packaged for Arch Linux on AUR (`yay -S pty-ring`) with minimal Zsh hook integration.',
     ],
-    diagram: 'pty-ring',
     repoUrl: 'https://github.com/Kamil-Suhak/pty-ring',
   },
   {
@@ -78,7 +63,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Full 11th Edition list validator covering Requisition Thresholds, Detachment Points, Rule of 3, and transport capacity.',
       'Versioned local-first `PersonalDataStore` with schema migrations and JSON backup export isolated from catalogue updates.',
     ],
-    diagram: 'omnispex',
     repoUrl: 'https://github.com/Kamil-Suhak/omnispex',
   },
   {
@@ -101,7 +85,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Generates formatted `.xlsx` timesheets and `.docx` contractor reports directly inside Cloudflare Workers.',
       'Backed by D1 migrations, a Vitest worker test suite, and a Bruno API collection.',
     ],
-    diagram: 'work-hours-tracker',
     repoUrl: 'https://github.com/Kamil-Suhak/work-hours-tracker',
   },
   {
@@ -123,7 +106,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Deterministic `rig status`, `rig diff`, and `rig apply` workflow with unit-tested Python modules.',
       'Orchestrates `yay`/`pacman` packages, Nerd Fonts, Zsh hooks, and workspace-specific Git identities.',
     ],
-    diagram: 'rig',
     repoUrl: 'https://github.com/Kamil-Suhak/rig',
   },
   {
@@ -146,7 +128,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Multi-layer anti-spam pipeline including DNS MX-record verification and privacy-preserving SHA-256 email hashing.',
       'Live Google Places ratings integration and geolocation nearest-location routing on Cloudflare Edge.',
     ],
-    diagram: 'speedqueen-next',
     repoUrl: 'https://github.com/Kamil-Suhak/speedqueen-next',
     liveUrl: 'https://speedqueenkrk.pl',
   },
@@ -169,7 +150,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Deterministic data-split manifests and structured experiment outputs (`EXP-001_baseline`, `EXP-002_robust`).',
       'Full AGH-compliant engineering thesis and advisor milestone reports authored and compiled in Typst.',
     ],
-    diagram: 'alphanumeric-ocr',
     repoUrl: 'https://github.com/Kamil-Suhak/alphanumeric-ocr',
   },
   {
@@ -191,7 +171,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Accessible before/after split comparison slider and mobile swipeable bottom-sheet drawer.',
       'Zero-reload SvelteKit form submission with honeypot anti-spam protection.',
     ],
-    diagram: 'szanta',
     repoUrl: 'https://github.com/Kamil-Suhak/szanta',
   },
   {
@@ -213,7 +192,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Filter applications by status, platform, or free-text search across company, role, and notes.',
       'Generates instant terminal funnel bar charts with `jht stats`.',
     ],
-    diagram: 'jobhunt-tracker',
     repoUrl: 'https://github.com/Kamil-Suhak/jobhunt-tracker',
   },
   {
@@ -235,7 +213,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Supports `-w/--ignore-whitespace` and `-q/--quiet` flags for scripting.',
       'Packaged and installable on Arch Linux via AUR (`yay -S clipcmp`).',
     ],
-    diagram: 'clipcmp',
     repoUrl: 'https://github.com/Kamil-Suhak/clipcmp',
   },
   {
@@ -257,7 +234,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Time-series volume forecasting models evaluated with scikit-learn validation splits.',
       'Interactive Streamlit dashboard for inspecting volume spikes and model forecasts.',
     ],
-    diagram: 'stock-volume-dynamics',
     repoUrl: 'https://github.com/Kamil-Suhak/stock-volume-dynamics',
   },
   {
@@ -279,7 +255,6 @@ export const PROJECTS: ProjectEntry[] = [
       'Legible countdown interface designed for quick mid-set glances.',
       'Lightweight Flutter codebase with zero ads or account walls.',
     ],
-    diagram: 'workout-timer',
     repoUrl: 'https://github.com/Kamil-Suhak/workout-timer',
   },
 ];
