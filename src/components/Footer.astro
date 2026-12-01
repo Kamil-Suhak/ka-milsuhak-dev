@@ -1,0 +1,80 @@
+---
+import {SITE_PROFILE} from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  bordered?: boolean;
+}
+
+const {bordered = false} = Astro.props;
+---
+
+<footer
+  aria-label="Links"
+  class={`mx-auto w-full max-w-4xl px-6 sm:px-10 shrink-0 ${
+    bordered ? 'pt-6 pb-8 border-t border-ebony-line/40' : 'pt-4 pb-6 sm:pb-8'
+  }`}
+>
+  <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-ink-secondary">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+      {SITE_PROFILE.socials.map((social, index) => (
+        <>
+          {index > 0 && (
+            <span class="text-slate-muted select-none text-xs" aria-hidden="true">
+              •
+            </span>
+          )}
+          {social.note ? (
+            <button
+              type="button"
+              data-quip={social.note}
+              aria-label={`${social.label}: ${social.note}`}
+              title={social.label}
+              class="relative inline-flex items-center justify-center p-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            >
+              <Icon name={social.icon} class="w-4 h-4" />
+              <span
+                data-quip-bubble
+                role="status"
+                aria-live="polite"
+                class="pointer-events-none opacity-0 translate-y-1 transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-0.5 rounded bg-surface-hover border border-ebony-line/80 font-mono text-[11px] text-ink-primary whitespace-nowrap"
+              >
+                {social.note}
+              </span>
+            </button>
+          ) : (
+            <a
+              href={social.href}
+              target={social.external ? '_blank' : undefined}
+              rel={social.external ? 'noreferrer noopener' : undefined}
+              aria-label={social.label}
+              title={social.label}
+              class="inline-flex items-center justify-center p-1 text-ink-secondary hover:text-ink-primary transition-colors"
+            >
+              <Icon name={social.icon} class="w-4 h-4" />
+            </a>
+          )}
+        </>
+      ))}
+
+      <span class="text-slate-muted select-none text-xs" aria-hidden="true">
+        •
+      </span>
+
+      <button
+        type="button"
+        data-copy={SITE_PROFILE.email}
+        data-copy-fallback-href={`mailto:${SITE_PROFILE.email}`}
+        class="inline-flex items-center gap-1.5 py-1 text-xs text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        <span data-copy-idle class="inline-flex items-center gap-1.5">
+          <span>{SITE_PROFILE.email}</span>
+        </span>
+        <span data-copy-done class="hidden items-center gap-1.5 text-ink-primary">
+          <span>copied</span>
+          <Icon name="check" class="w-3.5 h-3.5 text-slate-accent" />
+        </span>
+      </button>
+    </div>
+  </div>
+</footer>
