@@ -1,5 +1,6 @@
 ---
 import Icon from '../../components/Icon.astro';
+import InlineCode from '../../components/InlineCode.astro';
 import ProjectDiagram from '../../components/ProjectDiagram.astro';
 import {PROJECTS, type ProjectEntry} from '../../data/projects';
 import {SITE_PROFILE} from '../../data/site';
@@ -84,12 +85,12 @@ const {project} = Astro.props;
     <div class="mt-12 space-y-10 text-[15.5px] leading-[1.78] text-ink-primary/90">
       <section>
         <h2 class="text-base font-semibold text-ink-primary mb-3">Why it exists</h2>
-        <p class="text-ink-secondary">{project.problem}</p>
+        <p class="text-ink-secondary"><InlineCode text={project.problem} /></p>
       </section>
 
       <section class="pt-8 border-t border-ebony-line/45">
         <h2 class="text-base font-semibold text-ink-primary mb-3">Architecture</h2>
-        <p class="text-ink-secondary">{project.architecture}</p>
+        <p class="text-ink-secondary"><InlineCode text={project.architecture} /></p>
       </section>
 
       <section class="pt-8 border-t border-ebony-line/45">
@@ -98,7 +99,7 @@ const {project} = Astro.props;
           {project.highlights.map((item) => (
             <li class="flex items-start gap-3">
               <span class="mt-2.5 w-1.5 h-px bg-slate-accent shrink-0" aria-hidden="true" />
-              <span>{item}</span>
+              <span><InlineCode text={item} /></span>
             </li>
           ))}
         </ul>

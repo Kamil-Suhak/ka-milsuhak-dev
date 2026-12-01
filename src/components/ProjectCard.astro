@@ -1,6 +1,7 @@
 ---
 import type {ProjectEntry} from '../data/projects';
 import Icon from './Icon.astro';
+import InlineCode from './InlineCode.astro';
 import ProjectDiagram from './ProjectDiagram.astro';
 
 interface Props {
@@ -46,7 +47,9 @@ const {project} = Astro.props;
           <span>{project.status}</span>
         </p>
 
-        <p class="mt-4 text-sm leading-[1.68] text-ink-secondary">{project.summary}</p>
+        <p class="mt-4 text-sm leading-[1.68] text-ink-secondary">
+          <InlineCode text={project.summary} />
+        </p>
       </div>
 
       <p class="mt-6 pt-4 border-t border-ebony-line/40 text-xs text-slate-accent">

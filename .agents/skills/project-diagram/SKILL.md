@@ -7,7 +7,7 @@ description: Inspect a repository and generate a matching ProjectEntry object fo
 
 Inspect the repository at `<REPO_URL_OR_LOCAL_PATH>` (README, directory structure, core entrypoints, and key modules) and generate:
 
-1. A matching `ProjectEntry` object for `src/data/projects.ts` on `ka.milsuhak.dev`.
+1. A matching `ProjectEntry` file at `src/data/projects/<slug>.ts` (auto-discovered by `src/data/projects.ts`).
 2. A bespoke, minimalist monochrome SVG architectural schematic (`420x200`) saved at `src/assets/diagrams/<slug>.svg` (auto-loaded by `src/components/ProjectDiagram.astro` via `import.meta.glob`) representing the project's single core mechanism.
 
 ## Step 1: Repository Sweep
@@ -17,7 +17,7 @@ Extract only verified facts from the codebase and README—do not invent feature
 - Its core architectural flow or data structure (e.g. ring buffer, AST diff, edge worker + DB queue, ML sweep curve, CLI funnel, state machine)
 - Real stack/languages (`stack: string[]`), `year`, `category` (`'Systems & CLI' | 'Apps' | 'Web' | 'ML & Data'`), `status`, and `repoUrl` / optional `liveUrl`
 
-Note: `ProjectEntry` does **not** have a `diagram` field—`ProjectDiagram.astro` keys directly on `project.slug`. Adding an entry to `PROJECTS` in `src/data/projects.ts` also automatically generates `/og/projects/<slug>.png` at build time via `src/pages/og/projects/[slug].png.ts`.
+Note: `ProjectEntry` does **not** have a `diagram` field—`ProjectDiagram.astro` keys directly on `project.slug`. Creating `src/data/projects/<slug>.ts` (with `export default project;`) automatically registers the project in `PROJECTS` and generates `/og/projects/<slug>.png` at build time via `src/pages/og/projects/[slug].png.ts`.
 
 ## Step 2: SVG Schematic Specification (Strict)
 
@@ -47,5 +47,5 @@ Generate a clean standalone `.svg` file obeying every constraint below:
 
 Return:
 1. A 1-sentence explanation of the architectural metaphor chosen.
-2. The `ProjectEntry` data block ready to paste into `src/data/projects.ts` (without any `diagram` property).
+2. The complete `src/data/projects/<slug>.ts` file (`export default project;`) ready to save.
 3. The complete standalone SVG markup ready to save as `src/assets/diagrams/<slug>.svg`.
