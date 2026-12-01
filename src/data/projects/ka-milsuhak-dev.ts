@@ -22,6 +22,7 @@ const project: ProjectEntry = {
   ],
   repoUrl: 'https://github.com/Kamil-Suhak/ka-milsuhak-dev',
   liveUrl: 'https://ka.milsuhak.dev',
+  liveNote: '...where do you think you are?',
 };
 
 export default project;

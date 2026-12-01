@@ -19,6 +19,7 @@ export interface ProjectEntry {
   highlights: string[];
   repoUrl: string;
   liveUrl?: string;
+  liveNote?: string;
 }
 
 const projectModules = import.meta.glob<{default: ProjectEntry}>('./projects/*.ts', {

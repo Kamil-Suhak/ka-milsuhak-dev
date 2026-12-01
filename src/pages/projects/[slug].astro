@@ -2,6 +2,7 @@
 import Icon from '../../components/Icon.astro';
 import InlineCode from '../../components/InlineCode.astro';
 import ProjectDiagram from '../../components/ProjectDiagram.astro';
+import QuipButton from '../../components/QuipButton.astro';
 import {PROJECTS, type ProjectEntry} from '../../data/projects';
 import {SITE_PROFILE} from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -64,16 +65,27 @@ const {project} = Astro.props;
           <span>Source on GitHub</span>
           <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-slate-accent" />
         </a>
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            class="quiet-link inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary"
+        {project.liveNote ? (
+          <QuipButton
+            quip={project.liveNote}
+            align="left"
+            class="quiet-link inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary cursor-pointer"
           >
             <span>Live site</span>
             <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-slate-muted" />
-          </a>
+          </QuipButton>
+        ) : (
+          project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              class="quiet-link inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink-primary"
+            >
+              <span>Live site</span>
+              <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-slate-muted" />
+            </a>
+          )
         )}
       </div>
     </header>
