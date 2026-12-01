@@ -1,4 +1,4 @@
-name: Deploy
+name: CI & Deploy
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main, dev]
 
 jobs:
-  build-and-deploy:
+  ci-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,11 +24,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck & build
+      - name: Astro & TypeScript check
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: pnpm run check
+
+      - name: Build static site
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
           PUBLIC_NOINDEX: ${{ github.ref == 'refs/heads/dev' && 'true' || 'false' }}
-        run: pnpm run build
+        run: pnpm exec astro build
+
+      - name: Verify discovered projects, essays, and feeds
+        run: pnpm run verify
 
       - name: Deploy preview (dev)
         if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
