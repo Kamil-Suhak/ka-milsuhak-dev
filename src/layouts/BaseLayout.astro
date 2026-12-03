@@ -8,6 +8,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 
+import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
 import {SITE_PROFILE} from '../data/site';
 
@@ -39,6 +40,9 @@ const absoluteOgImage = new URL(ogImage, siteOrigin).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {import.meta.env.PUBLIC_NOINDEX === 'true' && (
+      <meta name="robots" content="noindex, nofollow, noarchive" />
+    )}
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:url" content={canonicalUrl} />
@@ -77,6 +81,7 @@ const absoluteOgImage = new URL(ogImage, siteOrigin).toString();
       <div class={viewportLock ? 'flex-1 min-h-0 flex flex-col' : 'flex-1'}>
         <slot />
       </div>
+      <Footer bordered={!viewportLock} />
     </div>
     <script src="../scripts/clipboard.ts"></script>
   </body>

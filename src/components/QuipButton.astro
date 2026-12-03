@@ -1,0 +1,42 @@
+---
+interface Props {
+  quip: string;
+  label?: string;
+  title?: string;
+  class?: string;
+  align?: 'center' | 'left' | 'right';
+}
+
+const {
+  quip,
+  label,
+  title,
+  class: className = '',
+  align = 'center',
+} = Astro.props;
+
+const alignClass =
+  align === 'right'
+    ? 'right-0'
+    : align === 'left'
+      ? 'left-0'
+      : 'left-1/2 -translate-x-1/2';
+---
+
+<button
+  type="button"
+  data-quip={quip}
+  aria-label={label}
+  title={title}
+  class={`relative ${className}`.trim()}
+>
+  <slot />
+  <span
+    data-quip-bubble
+    role="status"
+    aria-live="polite"
+    class={`pointer-events-none opacity-0 translate-y-1 transition-all duration-150 absolute bottom-full ${alignClass} mb-2 px-2 py-0.5 rounded bg-surface-hover border border-ebony-line/80 font-mono text-[11px] text-ink-primary whitespace-nowrap`}
+  >
+    {quip}
+  </span>
+</button>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  text: string;
+}
+
+const {text} = Astro.props;
+const parts = text.split(/(`[^`]+`)/g);
+---
+
+{parts.map((part) =>
+  part.startsWith('`') && part.endsWith('`') && part.length >= 2 ? (
+    <code class="font-mono text-[0.88em] text-ink-primary bg-code-inline border border-ebony-line/50 rounded px-1.5 py-0.5">
+      {part.slice(1, -1)}
+    </code>
+  ) : (
+    part
+  ),
+)}

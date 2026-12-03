@@ -1,0 +1,72 @@
+---
+import {SITE_PROFILE} from '../data/site';
+import Icon from './Icon.astro';
+import QuipButton from './QuipButton.astro';
+
+interface Props {
+  bordered?: boolean;
+}
+
+const {bordered = false} = Astro.props;
+---
+
+<footer
+  aria-label="Links"
+  class={`mx-auto w-full max-w-4xl px-6 sm:px-10 shrink-0 ${
+    bordered ? 'pt-6 pb-8 border-t border-ebony-line/40' : 'pt-4 pb-6 sm:pb-8'
+  }`}
+>
+  <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-ink-secondary">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+      {SITE_PROFILE.socials.map((social, index) => (
+        <>
+          {index > 0 && (
+            <span class="text-slate-muted select-none text-xs" aria-hidden="true">
+              •
+            </span>
+          )}
+          {social.note ? (
+            <QuipButton
+              quip={social.note}
+              label={`${social.label}: ${social.note}`}
+              title={social.label}
+              class="inline-flex items-center justify-center p-1 text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer"
+            >
+              <Icon name={social.icon} class="w-4 h-4" />
+            </QuipButton>
+          ) : (
+            <a
+              href={social.href}
+              target={social.external ? '_blank' : undefined}
+              rel={social.external ? 'noreferrer noopener' : undefined}
+              aria-label={social.label}
+              title={social.label}
+              class="inline-flex items-center justify-center p-1 text-ink-secondary hover:text-ink-primary transition-colors"
+            >
+              <Icon name={social.icon} class="w-4 h-4" />
+            </a>
+          )}
+        </>
+      ))}
+
+      <span class="text-slate-muted select-none text-xs" aria-hidden="true">
+        •
+      </span>
+
+      <button
+        type="button"
+        data-copy={SITE_PROFILE.email}
+        data-copy-fallback-href={`mailto:${SITE_PROFILE.email}`}
+        class="inline-flex items-center gap-1.5 py-1 text-xs text-ink-secondary hover:text-ink-primary transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        <span data-copy-idle class="inline-flex items-center gap-1.5">
+          <span>{SITE_PROFILE.email}</span>
+        </span>
+        <span data-copy-done class="hidden items-center gap-1.5 text-ink-primary">
+          <span>copied</span>
+          <Icon name="check" class="w-3.5 h-3.5 text-slate-accent" />
+        </span>
+      </button>
+    </div>
+  </div>
+</footer>
