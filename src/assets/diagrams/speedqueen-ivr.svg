@@ -1,0 +1,39 @@
+<svg viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="speedqueen-ivr Twilio webhook, DTMF menu tree, edge WAV audio, and SQLite Durable Object SMS gatekeeper schematic">
+  <rect width="420" height="200" fill="#18171c" />
+
+  <rect x="26" y="48" width="102" height="104" rx="4" fill="#1b1a20" stroke="#464349" />
+  <text x="38" y="68" fill="#d5d6db" font-size="9" font-family="JetBrains Mono, monospace">twilio · ivr</text>
+  <text x="38" y="83" fill="#707587" font-size="8" font-family="JetBrains Mono, monospace">hmac-sha1</text>
+  <line x1="26" y1="94" x2="128" y2="94" stroke="#464349" stroke-opacity="0.55" />
+  <rect x="38" y="106" width="32" height="14" rx="2" fill="#222128" stroke="#707587" stroke-opacity="0.7" />
+  <text x="45" y="116" fill="#d5d6db" font-size="8" font-family="JetBrains Mono, monospace">1 pl</text>
+  <rect x="78" y="106" width="32" height="14" rx="2" fill="#222128" stroke="#464349" />
+  <text x="85" y="116" fill="#8c8b94" font-size="8" font-family="JetBrains Mono, monospace">2 en</text>
+  <text x="38" y="140" fill="#8c8b94" font-size="8" font-family="JetBrains Mono, monospace">dtmf · twiml</text>
+
+  <line x1="128" y1="100" x2="156" y2="100" stroke="#707587" stroke-dasharray="3 3" />
+
+  <rect x="156" y="34" width="102" height="132" rx="4" fill="#1b1a20" stroke="#707587" />
+  <text x="168" y="54" fill="#d5d6db" font-size="9" font-family="JetBrains Mono, monospace">worker fsm</text>
+  <line x1="156" y1="64" x2="258" y2="64" stroke="#464349" stroke-opacity="0.55" />
+  <rect x="168" y="76" width="78" height="16" rx="2" fill="#222128" stroke="#464349" />
+  <text x="176" y="87" fill="#8c8b94" font-size="8" font-family="JetBrains Mono, monospace">1-4 info</text>
+  <rect x="168" y="100" width="78" height="16" rx="2" fill="#222128" stroke="#707587" stroke-opacity="0.75" />
+  <text x="176" y="111" fill="#d5d6db" font-size="8" font-family="JetBrains Mono, monospace">5 whisper</text>
+  <rect x="168" y="124" width="78" height="16" rx="2" fill="#222128" stroke="#464349" />
+  <text x="176" y="135" fill="#8c8b94" font-size="8" font-family="JetBrains Mono, monospace">sms hook</text>
+  <text x="168" y="156" fill="#5a5c6b" font-size="8" font-family="JetBrains Mono, monospace">0 deps</text>
+
+  <path d="M258 84 C272 84 274 64 288 64" stroke="#5a5c6b" stroke-dasharray="3 3" />
+  <path d="M258 132 C272 132 274 136 288 136" stroke="#707587" stroke-width="1.2" />
+
+  <rect x="288" y="34" width="106" height="58" rx="4" fill="#1b1a20" stroke="#464349" />
+  <text x="300" y="54" fill="#8c8b94" font-size="9" font-family="JetBrains Mono, monospace">edge · wav</text>
+  <text x="300" y="70" fill="#5a5c6b" font-size="8" font-family="JetBrains Mono, monospace">8khz pcm mono</text>
+  <text x="300" y="83" fill="#707587" font-size="8" font-family="JetBrains Mono, monospace">47 prompts</text>
+
+  <rect x="288" y="108" width="106" height="58" rx="4" fill="#1b1a20" stroke="#707587" />
+  <text x="300" y="128" fill="#d5d6db" font-size="9" font-family="JetBrains Mono, monospace">do · sms gate</text>
+  <text x="300" y="144" fill="#8c8b94" font-size="8" font-family="JetBrains Mono, monospace">sqlite quota</text>
+  <text x="300" y="157" fill="#707587" font-size="8" font-family="JetBrains Mono, monospace">60m · 24h ttl</text>
+</svg>
