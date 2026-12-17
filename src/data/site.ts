@@ -41,13 +41,6 @@ export const SITE_PROFILE = {
       note: 'no thanks',
     },
     {
-      label: 'X',
-      handle: '@kamil_suhak',
-      icon: 'x-social',
-      href: 'https://x.com',
-      external: true,
-    },
-    {
       label: 'RSS',
       handle: '/rss.xml',
       icon: 'rss',
